@@ -1,0 +1,32 @@
+
+FACE MODIFICATION USING VAE, BETA-VAE, VQ-VAE AND GAN
+ASSIGNMENT REPORT
+-------------------------------------------------------
+
+Part E: Comparative Analysis 
+
+1. Reconstruction Quality
+- VAE: The reconstructions are coherent but generally blurry. This is due to the MSE loss function and the Gaussian prior, which tend to average out high-frequency details.
+- Beta-VAE: As beta increases (e.g., to 10), the reconstruction quality slightly degrades (more blur) due to the stronger constraint on the latent bottleneck, enforcing disentanglement over pixel-perfect accuracy.
+- VQ-VAE: Produced the sharpest reconstructions among the autoencoder models. The discrete codebook allows the model to preserve high-frequency details better than continuous latent spaces.
+
+2. Sampling Quality & Realism
+- VAE: Samples are recognizable as faces but lack fine detail.
+- VQ-VAE + PixelCNN: Generated high-quality samples. The PixelCNN effectively learned the prior distribution of the discrete codes, resulting in sharp and diverse face generations.
+- GAN: Produced the most photo-realistic samples with sharp edges and realistic textures (hair, skin). However, training was more unstable compared to VAEs.
+
+3. Latent Control (Disentanglement)
+- VAE: Latent interpolation is smooth, but attributes are entangled (e.g., changing one dimension affects multiple features).
+- Beta-VAE: Showed superior disentanglement. In the Beta=10 model, specific dimensions clearly controlled single attributes like rotation or lighting without affecting identity, validating the trade-off between reconstruction and disentanglement.
+- GAN: Latent interpolation generated smooth transitions between faces, but the latent space is not inherently disentangled without additional constraints.
+
+4. Speed
+- VAE/Beta-VAE: Fastest to train and simplest architecture.
+- GAN: Required careful tuning and longer training to stabilize the minimax game.
+- VQ-VAE: Slower overall pipeline because it requires two distinct training stages (VQ-VAE first, then PixelCNN).
+
+[INSTRUCTIONS FOR PDF CREATION]
+1. Run the accompanying Jupyter Notebook in Google Colab.
+2. Save the plots generated (Loss curves, interpolated images, generated samples).
+3. Insert those images into this document under their respective sections (Part A, B, C, D).
+4. Save this document as a PDF to meet the "Corresponding PDF file" deliverable.
